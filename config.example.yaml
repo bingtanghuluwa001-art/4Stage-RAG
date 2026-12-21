@@ -1,0 +1,105 @@
+# 4Stage-RAG configuration
+
+vault:
+  path: "./examples/vault"          # change to your own vault path if needed
+
+index:
+  chunk_min_chars: 50
+  max_light_page_chars: 4000
+  strip_sections: ["被引用", "来源"]
+  skip_types: ["design-doc", "triples", "triples-view"]
+  skip_dirs: ["QA系统"]
+
+embedding:
+  model: "text-embedding-v3"
+  dimension: 1024
+  cache_enabled: true               # set to false for parallel batch runs
+  cache_path: "data/embedding_cache.pkl"
+
+retrieval:
+  top_k: 10
+  multi_query_variants: 3
+  score_threshold: 0.45
+  reject_threshold: 0.68            # below this score -> no-answer path
+  coverage_judge: true              # LLM coverage adjudication when the gate triggers
+  rrf_k: 60
+  rrf_sparse_weight: 0.5
+  table_bonus: 1.05
+  type_bias:                        # question-type -> page-type weighting (>1 boosts)
+    what: {concept: 1.05, overview: 1.03}
+    how: {concept: 1.03}
+    compare: {comparison: 1.10, concept: 1.03}
+    why: {concept: 1.03}
+
+graph:
+  max_candidates: 20
+  max_expanded: 8
+  neighbor_score_threshold: 0.55
+  expand_in_links: false
+
+rerank:
+  # strategy: "heuristic" (default) | "cross_encoder" | "auto"
+  strategy: "heuristic"
+  cross_encoder_model: "BAAI/bge-reranker-v2-m3"
+  cross_encoder_candidates: 8
+  cross_encoder_max_chars: 800
+  recency_weight: 0.05
+  recency_decay_days: 730
+  direct_hit_bonus: 0.10
+  table_bonus: 0.03
+  pagerank_weight: 0.05
+  type_bonus:
+    concept: 0.05
+    comparison: 0.05
+    overview: 0.03
+    entity: 0.00
+    source-summary: 0.00
+    diagnostic: 0.02
+    concept-site: 0.03
+
+context:
+  max_tokens: 6000
+  max_graph_chars: 2000
+
+llm:
+  provider: "deepseek"              # "deepseek" | "anthropic" | "openai" | "ollama"
+  model: "deepseek-v4-flash"
+  api_key: "${DEEPSEEK_API_KEY}"    # read from environment
+  base_url: "https://api.deepseek.com"
+  temperature: 0.3
+  max_tokens: 8000
+  stream: true
+
+conversation:
+  max_rounds: 10
+  max_history_tokens: 3000
+  recent_full_rounds: 3
+
+server:
+  host: "0.0.0.0"
+  port: 8501
+  log_level: "info"
+
+fallback:
+  bm25_enabled: true
+  synonym_map_path: "data/synonyms.yaml"
+
+data_module:
+  enabled: true
+  db_path: "./examples/baijiu_prod.db"
+  auto_build: true
+  template_enabled: true
+  nl2sql_enabled: true
+  nl2sql_temperature: 0.1
+  max_rows: 20
+  sources:                          # paths are relative to vault.path
+    kpi_timeseries: "00.raw/data/kpi_timeseries.csv"
+    anomaly_detail: "00.raw/data/anomaly_detail.csv"
+    anomaly_std: "00.raw/_derived/anomaly_standardized.json"
+    flavor: "00.raw/data/flavor_data.csv"
+    std_thresholds: "00.raw/data/std_param_thresholds.csv"
+    std_adjust_rules: "00.raw/data/std_adjust_rules.csv"
+    quality_check: "00.raw/data/quality_check_results.csv"
+    ccp_responsibility: "00.raw/data/ccp_responsibility.csv"
+    monthly_kpi: "00.raw/data/monthly_kpi.csv"
+    anomaly_events: "00.raw/data/anomaly_events.csv"

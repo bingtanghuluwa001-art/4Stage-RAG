@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Secrets / local config
+.env
+config.yaml
+
+# Generated data / indexes / outputs
+chroma_db/
+data/*.db
+data/*.pkl
+data/link_graph.gml
+examples/baijiu_prod.db
+logs/
+eval/results/
+*.log
+*.dump.jsonl

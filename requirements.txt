@@ -1,0 +1,21 @@
+# 4Stage-RAG - core dependencies (Python >= 3.10)
+chromadb>=0.5.0
+streamlit>=1.30.0
+jieba>=0.42.1
+pyyaml>=6.0
+networkx>=3.0
+jinja2>=3.1.0
+openai>=1.30.0
+requests>=2.31.0
+numpy
+rank-bm25
+
+# Tests
+pytest
+
+# Optional, only needed to rebuild the four baseline index tiers:
+# faiss-cpu
+# llama-index
+# haystack-ai
+# lightrag-hku
+# pyarrow

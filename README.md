@@ -18,6 +18,14 @@ The Streamlit demo UI (`app.py`) shows knowledge-base status in the sidebar and
 provides source-cited baijiu process QA in the main panel. Run it with
 `streamlit run app.py` after configuring the API keys.
 
+## Knowledge-graph visualization
+
+![Wiki page graph neighborhood](assets/wiki_graph.png)
+
+Example neighborhood of a diagnostic page in the wiki-link knowledge graph:
+nodes are wiki pages (diagnostic, concept, or process pages) and directed
+edges represent page references (8 pages / 21 directed edges shown).
+
 ## Repository layout
 
 ```

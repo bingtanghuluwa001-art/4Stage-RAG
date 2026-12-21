@@ -1,0 +1,244 @@
+{
+ "generated_at": "2026-10-25",
+ "models": {
+  "deepseek": {
+   "A_param": {
+    "n": 19,
+    "correct": 18,
+    "rate": 0.9473684210526315
+   },
+   "B": {
+    "n": 42,
+    "correct": 42,
+    "rate": 1.0
+   },
+   "C": {
+    "n": 15,
+    "hit@1": 13,
+    "hit@1_rate": 0.8666666666666667,
+    "hit@3": 14,
+    "hit@3_rate": 0.9333333333333333
+   },
+   "D": {
+    "n": 11,
+    "correct": 10,
+    "rate": 0.9090909090909091
+   },
+   "A_rel": 4.923
+  },
+  "qwen": {
+   "A_param": {
+    "n": 19,
+    "correct": 18,
+    "rate": 0.9473684210526315
+   },
+   "B": {
+    "n": 42,
+    "correct": 42,
+    "rate": 1.0
+   },
+   "C": {
+    "n": 15,
+    "hit@1": 13,
+    "hit@1_rate": 0.8666666666666667,
+    "hit@3": 13,
+    "hit@3_rate": 0.8666666666666667
+   },
+   "D": {
+    "n": 11,
+    "correct": 8,
+    "rate": 0.7272727272727273
+   },
+   "A_rel": 4.769
+  },
+  "glm": {
+   "A_param": {
+    "n": 19,
+    "correct": 18,
+    "rate": 0.9473684210526315
+   },
+   "B": {
+    "n": 42,
+    "correct": 40,
+    "rate": 0.9523809523809523
+   },
+   "C": {
+    "n": 15,
+    "hit@1": 13,
+    "hit@1_rate": 0.8666666666666667,
+    "hit@3": 14,
+    "hit@3_rate": 0.9333333333333333
+   },
+   "D": {
+    "n": 11,
+    "correct": 10,
+    "rate": 0.9090909090909091
+   },
+   "A_rel": 4.462
+  }
+ },
+ "mcnemar": {
+  "A_param": {
+   "qwen_vs_deepseek": {
+    "n": 19,
+    "n10": 0,
+    "n01": 0,
+    "p": 1.0,
+    "agreement": 1.0,
+    "ids_n10": [],
+    "ids_n01": []
+   },
+   "glm_vs_deepseek": {
+    "n": 19,
+    "n10": 0,
+    "n01": 0,
+    "p": 1.0,
+    "agreement": 1.0,
+    "ids_n10": [],
+    "ids_n01": []
+   }
+  },
+  "B": {
+   "qwen_vs_deepseek": {
+    "n": 42,
+    "n10": 0,
+    "n01": 0,
+    "p": 1.0,
+    "agreement": 1.0,
+    "ids_n10": [],
+    "ids_n01": []
+   },
+   "glm_vs_deepseek": {
+    "n": 42,
+    "n10": 2,
+    "n01": 0,
+    "p": 0.5,
+    "agreement": 0.9523809523809523,
+    "ids_n10": [
+     "B-068",
+     "B-282"
+    ],
+    "ids_n01": []
+   }
+  }
+ },
+ "cross_judge": {
+  "status": "run",
+  "judges": [
+   "deepseek",
+   "qwen",
+   "glm"
+  ],
+  "meta": {
+   "qwen": {
+    "judge": "qwen",
+    "model": "qwen-plus",
+    "votes": 3,
+    "date": "2026-10-25",
+    "answer_files": [
+     "eval/results/m1s100_ours_deepseek.json",
+     "eval/results/m1s100_ours_qwen.json",
+     "eval/results/m1s100_ours_glm.json"
+    ]
+   },
+   "glm": {
+    "judge": "glm",
+    "model": "glm-4-plus",
+    "votes": 3,
+    "date": "2026-10-25",
+    "answer_files": [
+     "eval/results/m1s100_ours_deepseek.json",
+     "eval/results/m1s100_ours_qwen.json",
+     "eval/results/m1s100_ours_glm.json"
+    ]
+   }
+  },
+  "matrix": {
+   "deepseek": {
+    "deepseek": {
+     "n": 15,
+     "hit@1": 13,
+     "rate": 0.8666666666666667
+    },
+    "qwen": {
+     "n": 15,
+     "hit@1": 13,
+     "rate": 0.8666666666666667
+    },
+    "glm": {
+     "n": 15,
+     "hit@1": 13,
+     "rate": 0.8666666666666667
+    }
+   },
+   "qwen": {
+    "deepseek": {
+     "n": 15,
+     "hit@1": 14,
+     "rate": 0.9333333333333333
+    },
+    "qwen": {
+     "n": 15,
+     "hit@1": 13,
+     "rate": 0.8666666666666667
+    },
+    "glm": {
+     "n": 15,
+     "hit@1": 14,
+     "rate": 0.9333333333333333
+    }
+   },
+   "glm": {
+    "deepseek": {
+     "n": 15,
+     "hit@1": 14,
+     "rate": 0.9333333333333333
+    },
+    "qwen": {
+     "n": 15,
+     "hit@1": 13,
+     "rate": 0.8666666666666667
+    },
+    "glm": {
+     "n": 15,
+     "hit@1": 13,
+     "rate": 0.8666666666666667
+    }
+   }
+  },
+  "pairwise": {
+   "deepseek_vs_qwen": {
+    "n": 45,
+    "agreement": 0.9555555555555556,
+    "kappa": 0.7761194029850749
+   },
+   "deepseek_vs_glm": {
+    "n": 45,
+    "agreement": 0.9333333333333333,
+    "kappa": 0.6896551724137931
+   },
+   "qwen_vs_glm": {
+    "n": 45,
+    "agreement": 0.9777777777777777,
+    "kappa": 0.8767123287671231
+   }
+  },
+  "self_preference": {
+   "deepseek": {
+    "own_rate": 0.8666666666666667,
+    "others_mean": 0.9333333333333333,
+    "delta": -0.06666666666666665
+   },
+   "qwen": {
+    "own_rate": 0.8666666666666667,
+    "others_mean": 0.8666666666666667,
+    "delta": 0.0
+   },
+   "glm": {
+    "own_rate": 0.8666666666666667,
+    "others_mean": 0.9,
+    "delta": -0.033333333333333326
+   }
+  }
+ }
+}

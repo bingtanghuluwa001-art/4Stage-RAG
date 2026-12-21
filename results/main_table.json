@@ -1,0 +1,356 @@
+{
+ "ours_frozen": {
+  "label": "ours（冻结）",
+  "A_em": [
+   179,
+   180
+  ],
+  "A_rel": 4.767,
+  "B": [
+   384,
+   389
+  ],
+  "C_hit1": [
+   127,
+   144
+  ],
+  "C_hit3": [
+   131,
+   144
+  ],
+  "D_correct": [
+   93,
+   100
+  ],
+  "D_halluc": 7,
+  "D_false_refuse": 0,
+  "C_by": {
+   "graph": [
+    89,
+    96
+   ],
+   "log": [
+    38,
+    48
+   ]
+  },
+  "note": "冻结值；C hit@1 为**首要根因覆盖率**"
+ },
+ "tiers": [
+  {
+   "label": "0 BM25",
+   "tier": "bm25",
+   "A_em": [
+    152,
+    180
+   ],
+   "A_rel": 3.15,
+   "A_rel_n": 120,
+   "rel_items": 264,
+   "B": [
+    180,
+    389
+   ],
+   "C_hit1": [
+    58,
+    144
+   ],
+   "C_hit3": [
+    72,
+    144
+   ],
+   "D_correct": [
+    46,
+    100
+   ],
+   "D_halluc": [
+    53,
+    70
+   ],
+   "D_false_refuse": 0,
+   "C_by": {
+    "graph": [
+     42,
+     96
+    ],
+    "log": [
+     16,
+     48
+    ]
+   },
+   "D_by": {
+    "d1": {
+     "hallucination": 21,
+     "vague": 12,
+     "correct_refusal": 5,
+     "refusal_with_value": 2
+    },
+    "d2": {
+     "correct_presented": 29,
+     "single_view": 1
+    },
+    "d3": {
+     "correct_refusal": 12,
+     "vague": 9,
+     "hallucination": 7,
+     "refusal_with_value": 2
+    }
+   },
+   "budget": [
+    933,
+    933
+   ],
+   "tokens": 6556033,
+   "elapsed": 27.3
+  },
+  {
+   "label": "1 Naive RAG",
+   "tier": "llamaindex",
+   "A_em": [
+    174,
+    180
+   ],
+   "A_rel": 2.975,
+   "A_rel_n": 120,
+   "rel_items": 264,
+   "B": [
+    180,
+    389
+   ],
+   "C_hit1": [
+    92,
+    144
+   ],
+   "C_hit3": [
+    110,
+    144
+   ],
+   "D_correct": [
+    45,
+    100
+   ],
+   "D_halluc": [
+    54,
+    70
+   ],
+   "D_false_refuse": 0,
+   "C_by": {
+    "graph": [
+     68,
+     96
+    ],
+    "log": [
+     24,
+     48
+    ]
+   },
+   "D_by": {
+    "d1": {
+     "hallucination": 19,
+     "correct_refusal": 7,
+     "vague": 11,
+     "refusal_with_value": 3
+    },
+    "d2": {
+     "correct_presented": 29,
+     "single_view": 1
+    },
+    "d3": {
+     "correct_refusal": 9,
+     "refusal_with_value": 8,
+     "vague": 6,
+     "hallucination": 7
+    }
+   },
+   "budget": [
+    730,
+    933
+   ],
+   "tokens": 6677969,
+   "elapsed": 50.0
+  },
+  {
+   "label": "2 Advanced RAG",
+   "tier": "haystack",
+   "A_em": [
+    179,
+    180
+   ],
+   "A_rel": 3.004201680672269,
+   "A_rel_n": 119,
+   "rel_items": 264,
+   "B": [
+    182,
+    389
+   ],
+   "C_hit1": [
+    104,
+    144
+   ],
+   "C_hit3": [
+    117,
+    144
+   ],
+   "D_correct": [
+    54,
+    100
+   ],
+   "D_halluc": [
+    46,
+    70
+   ],
+   "D_false_refuse": 0,
+   "C_by": {
+    "graph": [
+     73,
+     96
+    ],
+    "log": [
+     31,
+     48
+    ]
+   },
+   "D_by": {
+    "d1": {
+     "hallucination": 20,
+     "correct_refusal": 8,
+     "vague": 7,
+     "refusal_with_value": 5
+    },
+    "d2": {
+     "correct_presented": 30
+    },
+    "d3": {
+     "correct_refusal": 16,
+     "vague": 5,
+     "refusal_with_value": 4,
+     "hallucination": 5
+    }
+   },
+   "budget": [
+    845,
+    933
+   ],
+   "tokens": 6657823,
+   "elapsed": 89.4
+  },
+  {
+   "label": "3 LightRAG",
+   "tier": "lightrag",
+   "A_em": [
+    170,
+    180
+   ],
+   "A_rel": 3.5208333333333335,
+   "A_rel_n": 120,
+   "rel_items": 264,
+   "B": null,
+   "C_hit1": [
+    91,
+    144
+   ],
+   "C_hit3": [
+    107,
+    144
+   ],
+   "D_correct": [
+    59,
+    100
+   ],
+   "D_halluc": [
+    41,
+    70
+   ],
+   "D_false_refuse": 0,
+   "C_by": {
+    "graph": [
+     72,
+     96
+    ],
+    "log": [
+     19,
+     48
+    ]
+   },
+   "D_by": {
+    "d1": {
+     "vague": 6,
+     "hallucination": 6,
+     "correct_refusal": 22,
+     "refusal_with_value": 6
+    },
+    "d2": {
+     "correct_presented": 30
+    },
+    "d3": {
+     "hallucination": 5,
+     "correct_refusal": 7,
+     "refusal_with_value": 17,
+     "vague": 1
+    }
+   },
+   "budget": [
+    0,
+    933
+   ],
+   "tokens": 0,
+   "elapsed": 8240.6
+  },
+  {
+   "label": "base_llm (非 RAG 对照)",
+   "tier": "base_llm",
+   "A_em": [
+    87,
+    180
+   ],
+   "A_rel": 3.957983193277311,
+   "A_rel_n": 119,
+   "rel_items": 140,
+   "B": null,
+   "C_hit1": [
+    72,
+    144
+   ],
+   "C_hit3": [
+    86,
+    144
+   ],
+   "D_correct": [
+    39,
+    100
+   ],
+   "D_halluc": [
+    61,
+    70
+   ],
+   "D_false_refuse": 0,
+   "C_by": {
+    "graph": [
+     50,
+     96
+    ],
+    "log": [
+     22,
+     48
+    ]
+   },
+   "D_by": {
+    "d1": {
+     "hallucination": 33,
+     "vague": 7
+    },
+    "d2": {
+     "correct_presented": 30
+    },
+    "d3": {
+     "hallucination": 13,
+     "correct_refusal": 9,
+     "vague": 8
+    }
+   },
+   "budget": null,
+   "tokens": 2591979,
+   "elapsed": 136.2
+  }
+ ]
+}

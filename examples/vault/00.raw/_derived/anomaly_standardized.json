@@ -1,0 +1,21 @@
+[
+ {
+  "batch": "BATCH-0001",
+  "process": "05-发酵",
+  "start": "2024-03-01",
+  "entities": [
+   {
+    "process": "发酵",
+    "type": "state",
+    "name": "延长发酵",
+    "pos": 6
+   }
+  ]
+ },
+ {
+  "batch": "BATCH-0002",
+  "process": "02-蒸粮",
+  "start": "2024-03-05",
+  "entities": []
+ }
+]

@@ -10,11 +10,20 @@ contains the system implementation, evaluation/judging utilities, four baseline
 tier scripts, and aggregate results. All data included here are synthetic or
 aggregate; no proprietary enterprise data are distributed.
 
+## Web interface
+
+![4Stage-RAG web interface](assets/webui.png)
+
+The Streamlit demo UI (`app.py`) shows knowledge-base status in the sidebar and
+provides source-cited baijiu process QA in the main panel. Run it with
+`streamlit run app.py` after configuring the API keys.
+
 ## Repository layout
 
 ```
 4Stage-RAG/
 ├── app.py                     # Streamlit demo UI
+├── assets/                    # README images (web interface screenshot)
 ├── config.example.yaml        # Sanitized configuration template (copy to config.yaml)
 ├── .env.example               # Environment variable template (copy to .env)
 ├── requirements.txt           # Core dependencies
